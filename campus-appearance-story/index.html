@@ -137,16 +137,13 @@
 .conclusion strong{color:var(--rose)}
 
 .emotion-comparison{--negative:#666670;--neutral:#e1dce0;--positive:#a52d59;margin-top:1rem}
-.emotion-key{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:0 0 1.2rem;padding:0;list-style:none;font-size:.875rem}
-.emotion-key li{display:flex;align-items:center;gap:.35rem}
-.emotion-key i{width:.7rem;height:.7rem;border-radius:3px;background:var(--emotion-color)}
 .emotion-comparison .negative{--emotion-color:var(--negative)}
 .emotion-comparison .neutral{--emotion-color:var(--neutral)}
 .emotion-comparison .positive{--emotion-color:var(--positive)}
 .emotion-comparison .chartrow{margin:0}
 .emotion-comparison .chartrow+.chartrow{margin-top:1rem}
 .emotion-comparison .chartlabel{align-items:baseline;flex-wrap:wrap;gap:.1rem .75rem;margin-bottom:.35rem;font-size:.875rem}
-.emotion-comparison .chartlabel small{margin:0;color:#655a64}
+.emotion-comparison .emotion-counts{display:flex;flex-wrap:wrap;gap:.15rem .75rem;justify-content:flex-start;margin:.35rem 0 0;font-size:.8125rem;color:#655a64}
 .emotion-comparison .charttrack{height:2rem;border-radius:6px}
 .emotion-comparison .segment{display:grid;place-items:center;background:var(--emotion-color);color:white;font-size:.8125rem;font-weight:700;white-space:nowrap}
 .emotion-comparison .segment.neutral{color:var(--ink)}
@@ -184,26 +181,23 @@
   <h3>평가 대상별 감정</h3>
   <small>개인 설문 · 집단별 6명</small>
   <div class="emotion-comparison">
-    <ul class="emotion-key" aria-label="감정 범례">
-      <li class="negative"><i aria-hidden="true"></i>부정</li>
-      <li class="neutral"><i aria-hidden="true"></i>중립</li>
-      <li class="positive"><i aria-hidden="true"></i>긍정</li>
-    </ul>
     <div class="chartrow">
-      <div class="chartlabel"><b>체형·몸무게</b><small aria-hidden="true">긍정 0명</small></div>
+      <div class="chartlabel"><b>체형·몸무게</b></div>
       <div class="charttrack" role="img" aria-label="체형·몸무게 6명: 부정 5명, 중립 1명, 긍정 0명">
         <div class="bar-stack" data-bar-growth="width">
-          <span class="segment negative" style="width:83.33333333%">5명</span><span class="segment neutral" style="width:16.66666667%">1명</span>
+          <span class="segment negative" style="width:83.33333333%">부정</span><span class="segment neutral" style="width:16.66666667%">중립</span>
         </div>
       </div>
+      <p class="emotion-counts" aria-hidden="true"><span><b>부정</b> 5명</span><span><b>중립</b> 1명</span><span><b>긍정</b> 0명</span></p>
     </div>
     <div class="chartrow">
       <div class="chartlabel"><b>얼굴</b></div>
       <div class="charttrack" role="img" aria-label="얼굴 6명: 부정 1명, 중립 1명, 긍정 4명">
         <div class="bar-stack" data-bar-growth="width">
-          <span class="segment negative" style="width:16.66666667%">1명</span><span class="segment neutral" style="width:16.66666667%">1명</span><span class="segment positive" style="width:66.66666667%">4명</span>
+          <span class="segment negative" style="width:16.66666667%">부정</span><span class="segment neutral" style="width:16.66666667%">중립</span><span class="segment positive" style="width:66.66666667%">긍정</span>
         </div>
       </div>
+      <p class="emotion-counts" aria-hidden="true"><span><b>부정</b> 1명</span><span><b>중립</b> 1명</span><span><b>긍정</b> 4명</span></p>
     </div>
   </div>
 </div><details class="more"><summary>결과 자세히 읽기</summary><p><b>평가 대상과 감정의 관계</b><br>체형에 대한 말은 이번 표본에서 부정적 감정과 자주 함께 나타났습니다. 그러나 얼굴 평가가 언제나 긍정적이라는 뜻은 아닙니다. 말의 내용, 관계, 상황 등의 영향은 이 집계만으로 구분할 수 없습니다.</p></details><small>개인 설문 교차 집계 · 각 집단 6명</small><p class="bridge">그 감정은 잠깐의 기분으로 끝날까요? ↓</p></article><article class="step" data-i="2"><span class="eyebrow">03 / CONFIDENCE</span><h2>한마디는 자신감에도 남을까?</h2><div class="takeaway"><strong>8명 중 6명</strong><span>부정적 감정과 자신감에 대한 부정적 영향을 함께 보고한 학생</span></div><p>외모에 대한 말이 마음에 남을 때, 그 말은 자신을 바라보는 방식과도 연결될 수 있습니다.</p><p class="evidence">부정적 감정 집단 8명 중 6명은 자신감에 부정적 영향을, 긍정적 감정 집단 4명 중 4명은 긍정적 영향을 보고했습니다.</p>
