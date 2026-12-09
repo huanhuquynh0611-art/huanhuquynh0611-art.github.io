@@ -136,7 +136,21 @@
 .conclusion p{max-width:65ch}
 .conclusion strong{color:var(--rose)}
 
-.comparison-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.emotion-comparison{--negative:#666670;--neutral:#e1dce0;--positive:#a52d59;margin-top:1rem}
+.emotion-key{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:0 0 1.2rem;padding:0;list-style:none;font-size:.875rem}
+.emotion-key li{display:flex;align-items:center;gap:.35rem}
+.emotion-key i{width:.7rem;height:.7rem;border-radius:3px;background:var(--emotion-color)}
+.emotion-comparison .negative{--emotion-color:var(--negative)}
+.emotion-comparison .neutral{--emotion-color:var(--neutral)}
+.emotion-comparison .positive{--emotion-color:var(--positive)}
+.emotion-comparison .chartrow{margin:0}
+.emotion-comparison .chartrow+.chartrow{margin-top:1rem}
+.emotion-comparison .chartlabel{align-items:baseline;flex-wrap:wrap;gap:.1rem .75rem;margin-bottom:.35rem;font-size:.875rem}
+.emotion-comparison .chartlabel small{margin:0;color:#655a64}
+.emotion-comparison .charttrack{height:2rem;border-radius:6px}
+.emotion-comparison .segment{display:grid;place-items:center;background:var(--emotion-color);color:white;font-size:.8125rem;font-weight:700;white-space:nowrap}
+.emotion-comparison .segment.neutral{color:var(--ink)}
+@media print{.emotion-comparison{print-color-adjust:exact}}
 .emotion-legend{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,7fr) minmax(0,4fr);text-align:center}
 .emotion-legend>span{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;column-gap:.28em;line-height:1.45}
 .scroll-fairy{position:fixed;top:0;left:0;z-index:8;width:clamp(110px,12vw,174px);aspect-ratio:900/790;pointer-events:none;user-select:none;mix-blend-mode:multiply;visibility:hidden}
@@ -166,21 +180,32 @@
   <span><b>중립</b><span>36.8%</span></span>
   <span><b>긍정</b><span>21.1%</span></span>
 </div></div></div><details class="more"><summary>결과 자세히 읽기</summary><p><b>경험은 흔하지만 감정은 하나가 아니다</b><br>감정 문항에 응답한 19명 중 부정적 감정이 8명으로 가장 많았고, 중립은 7명, 긍정은 4명이었습니다. 0회라고 답한 1명은 감정 문항에 응답하지 않았습니다.</p></details><small>개인 설문 · 평가 횟수 n=20 / 감정 n=19</small><p class="bridge">어떤 부분을 평가받았는지에 따라 어떤 감정이 나타났을까요? ↓</p></article><article class="step" data-i="1"><span class="eyebrow">02 / EMOTION</span><h2>평가받은 부위에 따라 어떤 감정이 나타났을까?</h2><div class="takeaway"><strong>6명 중 5명</strong><span>체형·몸무게를 평가받고 부정적인 감정을 느낀 학생</span></div><p>같은 외모 평가라도 어떤 부위를 평가받았는지에 따라 응답자들이 보고한 감정은 달랐습니다.</p>
-<div class="inline-chart"><h3>평가 대상별 감정</h3><small>개인 설문 · 두 평가 집단의 응답 분포</small>
+<div class="inline-chart">
+  <h3>평가 대상별 감정</h3>
+  <small>개인 설문 · 집단별 6명</small>
+  <div class="emotion-comparison">
+    <ul class="emotion-key" aria-label="감정 범례">
+      <li class="negative"><i aria-hidden="true"></i>부정</li>
+      <li class="neutral"><i aria-hidden="true"></i>중립</li>
+      <li class="positive"><i aria-hidden="true"></i>긍정</li>
+    </ul>
     <div class="chartrow">
-      <div class="chartlabel"><b>체형·몸무게</b><span>6명</span></div>
-      <div class="charttrack" style="height:28px" aria-hidden="true">
-        <div class="bar-stack" data-bar-growth="width"><span class="segment" style="width:83.33333333%;background:#777780"></span><span class="segment" style="width:16.66666667%;background:#e1dce0"></span></div>
+      <div class="chartlabel"><b>체형·몸무게</b><small aria-hidden="true">긍정 0명</small></div>
+      <div class="charttrack" role="img" aria-label="체형·몸무게 6명: 부정 5명, 중립 1명, 긍정 0명">
+        <div class="bar-stack" data-bar-growth="width">
+          <span class="segment negative" style="width:83.33333333%">5명</span><span class="segment neutral" style="width:16.66666667%">1명</span>
+        </div>
       </div>
-      <div class="legend comparison-legend"><span><b>부정</b> 5명</span><span><b>중립</b> 1명</span><span><b>긍정</b> 0명</span></div>
     </div>
     <div class="chartrow">
-      <div class="chartlabel"><b>얼굴</b><span>6명</span></div>
-      <div class="charttrack" style="height:28px" aria-hidden="true">
-        <div class="bar-stack" data-bar-growth="width"><span class="segment" style="width:16.66666667%;background:#777780"></span><span class="segment" style="width:16.66666667%;background:#e1dce0"></span><span class="segment" style="width:66.66666667%;background:#a52d59"></span></div>
+      <div class="chartlabel"><b>얼굴</b></div>
+      <div class="charttrack" role="img" aria-label="얼굴 6명: 부정 1명, 중립 1명, 긍정 4명">
+        <div class="bar-stack" data-bar-growth="width">
+          <span class="segment negative" style="width:16.66666667%">1명</span><span class="segment neutral" style="width:16.66666667%">1명</span><span class="segment positive" style="width:66.66666667%">4명</span>
+        </div>
       </div>
-      <div class="legend comparison-legend"><span><b>부정</b> 1명</span><span><b>중립</b> 1명</span><span><b>긍정</b> 4명</span></div>
     </div>
+  </div>
 </div><details class="more"><summary>결과 자세히 읽기</summary><p><b>평가 대상과 감정의 관계</b><br>체형에 대한 말은 이번 표본에서 부정적 감정과 자주 함께 나타났습니다. 그러나 얼굴 평가가 언제나 긍정적이라는 뜻은 아닙니다. 말의 내용, 관계, 상황 등의 영향은 이 집계만으로 구분할 수 없습니다.</p></details><small>개인 설문 교차 집계 · 각 집단 6명</small><p class="bridge">그 감정은 잠깐의 기분으로 끝날까요? ↓</p></article><article class="step" data-i="2"><span class="eyebrow">03 / CONFIDENCE</span><h2>한마디는 자신감에도 남을까?</h2><div class="takeaway"><strong>8명 중 6명</strong><span>부정적 감정과 자신감에 대한 부정적 영향을 함께 보고한 학생</span></div><p>외모에 대한 말이 마음에 남을 때, 그 말은 자신을 바라보는 방식과도 연결될 수 있습니다.</p><p class="evidence">부정적 감정 집단 8명 중 6명은 자신감에 부정적 영향을, 긍정적 감정 집단 4명 중 4명은 긍정적 영향을 보고했습니다.</p>
 <div class="inline-chart"><h3>감정과 자신감의 방향</h3><small>개인 설문 · 감정 집단별 응답</small><div class="pictorow"><b>부정적 감정 8명 · 부정적 영향 6명, 긍정적 영향 2명</b><div class="people" style="grid-template-columns:repeat(8,1fr)"><span class="person" style="background:#777780"></span><span class="person" style="background:#777780"></span><span class="person" style="background:#777780"></span><span class="person" style="background:#777780"></span><span class="person" style="background:#777780"></span><span class="person" style="background:#777780"></span><span class="person" style="background:#a52d59"></span><span class="person" style="background:#a52d59"></span></div></div><div class="pictorow"><b>긍정적 감정 4명 · 긍정적 영향 4명</b><div class="people" style="grid-template-columns:repeat(8,1fr)"><span class="person" style="background:#a52d59"></span><span class="person" style="background:#a52d59"></span><span class="person" style="background:#a52d59"></span><span class="person" style="background:#a52d59"></span></div></div><div class="legend">한 아이콘 = 1명 · 회색: 부정적 영향 · 분홍: 긍정적 영향</div></div><details class="more"><summary>결과 자세히 읽기</summary><p><b>감정과 자신감이 같은 방향으로</b><br>감정과 자신감 변화가 같은 방향으로 나타나는 사례가 많았습니다. 특히 <span class="percentage-count"><span class="percentage-original">100%</span><span class="percentage-display" aria-hidden="true">100%</span></span>라는 숫자는 단 4명의 응답이라는 점에서 신중히 해석해야 합니다. 이 결과는 인과관계나 장기적인 심리 효과를 입증하지 않습니다.</p></details><small>개인 설문 교차 집계 · n=8 / n=4</small><p class="bridge">지금까지는 대학생 20명의 일상 경험을 살펴봤습니다. 이제 전국 성인 1,000명에게 채용에서 외모가 얼마나 영향을 미친다고 생각하는지 물은 조사로 시선을 넓혀 봅니다. ↓</p></article><article class="step" data-i="3"><span class="eyebrow">04 / PERCEPTION</span><h2>외모는 정말 하나의 스펙일까?</h2><div class="takeaway"><strong><span class="percentage-count"><span class="percentage-original">33.2%p</span><span class="percentage-display" aria-hidden="true">33.2%p</span></span></strong><span>취업에서 외모의 영향이 있다고 생각한 비율과 유불리를 체감한 비율의 차이</span></div><p>취업을 준비할 때 우리는 능력과 경험뿐 아니라 첫인상까지 고민합니다. 그러나 외모가 중요하다고 믿는 것과 실제로 그 영향을 경험하는 것은 같은 이야기일까요?</p><p class="evidence">PMI 조사에서 취업에 외모가 영향을 준다고 생각한 비율은 <span class="percentage-count"><span class="percentage-original">80.0%</span><span class="percentage-display" aria-hidden="true">80.0%</span></span>, 실제 유리하거나 불리하게 작용했다고 느낀 비율은 <span class="percentage-count"><span class="percentage-original">46.8%</span><span class="percentage-display" aria-hidden="true">46.8%</span></span>였습니다.</p>
 <div class="inline-chart"><h3>취업에서 외모의 영향</h3><small>PMI · 1,000명 · 서로 다른 두 문항</small><svg viewBox="0 0 360 180" role="img" aria-label="영향 인식 80.0%, 유불리 체감 46.8%, 차이 33.2%p"><path d="M22 95H338" stroke="#eee5e9" stroke-width="5"/><path d="M170 95H275" stroke="#ac7891" stroke-width="5"/><circle cx="170" cy="95" r="8" fill="#777780"/><circle cx="275" cy="95" r="8" fill="#a52d59"/><g text-anchor="middle" font-size="13"><text x="170" y="130">유불리 체감</text><text x="170" y="153" font-size="19" font-weight="700">46.8%</text><text x="275" y="42">영향 인식</text><text x="275" y="66" font-size="20" fill="#922249" font-weight="700">80.0%</text><text x="22" y="116">0%</text><text x="335" y="116">100%</text></g></svg><div class="legend">두 점의 거리 = 응답률 차이 33.2%p</div></div><details class="more"><summary>결과 자세히 읽기</summary><p><b><span class="percentage-count"><span class="percentage-original">33.2%p</span><span class="percentage-display" aria-hidden="true">33.2%p</span></span> — 인식과 체감의 간극</b><br>두 응답률의 차이는 외모의 영향에 대한 믿음이 직접 경험보다 널리 퍼져 있음을 보여줍니다. 다만 실제 채용 결과나 차별의 크기를 측정한 것은 아닙니다. 사회적 통념이 개인의 부담으로 이어지는지는 추가 연구가 필요합니다.</p></details><small>PMI 2026 · 전국 만 20~59세 1,000명</small><p class="bridge">외모가 중요하다는 인식 속에서, 사람들은 어떤 이유로 외모를 관리할까요? ↓</p></article><article class="step" data-i="4"><span class="eyebrow">05 / MOTIVATION</span><h2>우리는 누구를 위해 외모를 관리할까?</h2><div class="takeaway"><strong><span class="percentage-count"><span class="percentage-original">41.2%</span><span class="percentage-display" aria-hidden="true">41.2%</span></span></strong><span>외모 관리의 가장 큰 이유로 자기만족과 자신감을 꼽은 응답자</span></div><p>외모 관리에는 타인의 시선뿐 아니라 자기표현과 만족이라는 의미도 있을 수 있습니다.</p><p class="evidence">최근 3개월간 외모 관리 경험자 중 자기만족과 자신감을 가장 큰 이유로 선택한 비율은 <span class="percentage-count"><span class="percentage-original">41.2%</span><span class="percentage-display" aria-hidden="true">41.2%</span></span>, 주변 시선과 평가는 <span class="percentage-count"><span class="percentage-original">9.3%</span><span class="percentage-display" aria-hidden="true">9.3%</span></span>였습니다.</p>
