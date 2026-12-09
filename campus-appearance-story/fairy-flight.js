@@ -1,6 +1,5 @@
 (() => {
-  const canvas = document.querySelector('.fairy-magic');
-  const ink = canvas.getContext('2d');
+  const svgNamespace = 'http://www.w3.org/2000/svg';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const focusPoints = [...document.querySelectorAll(
     '#top h1, #story h2, .step .takeaway strong, #related > .wrap > h2, ' +
@@ -12,14 +11,8 @@
   const readingTime = 1350;
   const fadeTime = 850;
   const scrollSettleTime = 130;
-  const turn = 2 * Math.PI;
-  let geometryDirty = true;
-  let ring;
-  let lines = [];
   let active;
-  let started = 0;
-  let frame = 0;
-  let scrollTimer = 0;
+  let scrollTimer;
 
   function findFocus(width, height) {
     const readingLine = height * 0.47;
@@ -46,18 +39,6 @@
     return nearest;
   }
 
-  function drawMagic(ring, progress, opacity) {
-    ink.save();
-    ink.globalAlpha = opacity;
-    ink.strokeStyle = '#cf6e91';
-    ink.lineWidth = 1.8;
-    ink.lineCap = 'round';
-    ink.beginPath();
-    ink.ellipse(ring.x, ring.y, ring.rx, ring.ry, 0, 0, progress * turn);
-    ink.stroke();
-    ink.restore();
-  }
-
   function sentenceLines(element, width, height) {
     const section = element.closest('section');
     const step = element.closest('.step');
@@ -67,7 +48,7 @@
     const passage = section?.querySelector('[data-underline]');
     const sentence = passage || (evidenceVisible ? evidence : step?.querySelector('.takeaway span') ||
       section?.querySelector('.conclusion strong, .ending-line, p'));
-    if (!sentence || sentence === element) return [];
+    if (!sentence || sentence === element) return null;
 
     const range = document.createRange();
     range.selectNodeContents(sentence);
@@ -90,7 +71,7 @@
     for (const rect of range.getClientRects()) {
       const left = Math.max(6, rect.left);
       const right = Math.min(width - 6, rect.right);
-      if (right <= left || rect.top < 60 || rect.bottom > height - 8) continue;
+      if (right <= left || !rect.height) continue;
       const y = rect.bottom + 2;
       const current = lines.at(-1);
       if (current && Math.abs(current.y - y) < 5) {
@@ -100,105 +81,122 @@
         lines.push({ left, right, y });
       }
     }
-    return lines;
+    const anchor = sentence.closest('p, .takeaway') || sentence;
+    return { anchor, lines };
   }
 
-  function pointAlongSentence(lines, progress, opacity) {
+  function svgElement(tag, attributes) {
+    const node = document.createElementNS(svgNamespace, tag);
+    for (const [name, value] of Object.entries(attributes)) {
+      node.setAttribute(name, value);
+    }
+    return node;
+  }
+
+  function attachStrokes(anchor, makeStrokes, color, width, fadeDelay, fadeDuration) {
+    if (getComputedStyle(anchor).position === 'static') {
+      anchor.classList.add('annotation-anchor');
+    }
+    const { left, top } = anchor.getBoundingClientRect();
+    const overlay = svgElement('svg', {
+      class: 'text-annotation',
+      'aria-hidden': 'true',
+      fill: 'none',
+      stroke: color,
+      'stroke-width': width,
+      'stroke-linecap': 'round',
+    });
+    for (const { path, delay, duration } of makeStrokes(left, top)) {
+      path.setAttribute('pathLength', '1');
+      path.setAttribute('stroke-dasharray', '1');
+      path.setAttribute('stroke-dashoffset', '1');
+      overlay.append(path);
+      path.animate({ strokeDashoffset: ['1', '0'] }, {
+        delay,
+        duration,
+        fill: 'forwards',
+      });
+    }
+    anchor.append(overlay);
+    overlay.animate({ opacity: [1, 0] }, {
+      delay: fadeDelay,
+      duration: fadeDuration,
+      fill: 'forwards',
+    }).onfinish = () => overlay.remove();
+  }
+
+  function showCircle(ring) {
+    attachStrokes(ring.element, (left, top) => [{
+      path: svgElement('ellipse', {
+        cx: ring.x - left,
+        cy: ring.y - top,
+        rx: ring.rx,
+        ry: ring.ry,
+      }),
+      delay: 0,
+      duration: drawingTime,
+    }], '#cf6e91', 1.8, drawingTime, circleFadeTime);
+  }
+
+  function showUnderline({ anchor, lines }) {
+    const startDelay = drawingTime + moveTime;
     const length = lines.reduce((sum, line) => sum + line.right - line.left, 0);
-    let remaining = length * progress;
-    ink.save();
-    ink.globalAlpha = opacity;
-    ink.strokeStyle = '#d27a9a';
-    ink.lineWidth = 1.7;
-    ink.lineCap = 'round';
-    ink.beginPath();
-    for (const { left, right, y } of lines) {
-      const endpoint = left + Math.min(remaining, right - left);
-      ink.moveTo(left, y);
-      ink.lineTo(endpoint, y);
-      remaining -= right - left;
-      if (remaining <= 0) break;
-    }
-    ink.stroke();
-    ink.restore();
+    if (!length) return;
+
+    attachStrokes(anchor, (left, top) => {
+      let delay = startDelay;
+      return lines.map(line => {
+        const duration = (line.right - line.left) / length * readingTime;
+        const stroke = {
+          path: svgElement('line', {
+            x1: line.left - left,
+            y1: line.y - top,
+            x2: line.right - left,
+            y2: line.y - top,
+          }),
+          delay,
+          duration,
+        };
+        delay += duration;
+        return stroke;
+      });
+    }, '#d27a9a', 1.7, startDelay + readingTime, fadeTime);
   }
 
-  function render(now) {
-    frame = 0;
-    if (reducedMotion.matches || scrollTimer) return;
-
+  function showCurrentAnnotation() {
+    if (reducedMotion.matches) return;
     const { clientWidth: width, clientHeight: height } = document.documentElement;
-    const scale = Math.min(window.devicePixelRatio || 1, 2);
-    if (canvas.width !== Math.round(width * scale) || canvas.height !== Math.round(height * scale)) {
-      canvas.width = Math.round(width * scale);
-      canvas.height = Math.round(height * scale);
-    }
-    ink.setTransform(scale, 0, 0, scale, 0, 0);
-    ink.clearRect(0, 0, width, height);
-
-    if (geometryDirty) {
-      ring = findFocus(width, height);
-      lines = ring ? sentenceLines(ring.element, width, height) : [];
-      geometryDirty = false;
-    }
-    if (ring?.element !== active) {
-      active = ring?.element;
-      started = now;
-    }
+    const ring = findFocus(width, height);
+    if (ring?.element === active) return;
+    clearAnnotations();
+    active = ring?.element;
     if (!ring) return;
 
-    const elapsed = now - started;
-    const circleElapsed = elapsed - drawingTime;
-    const trace = Math.min(elapsed / drawingTime, 1);
-    const circleOpacity = Math.max(0, 1 - Math.max(0, circleElapsed) / circleFadeTime);
-    if (trace > 0 && circleOpacity > 0) drawMagic(ring, trace, circleOpacity);
-
-    const readingElapsed = circleElapsed - moveTime;
-    if (lines.length && readingElapsed >= 0 && readingElapsed < readingTime + fadeTime) {
-      const progress = Math.min(readingElapsed / readingTime, 1);
-      const opacity = 1 - Math.max(0, readingElapsed - readingTime) / fadeTime;
-      pointAlongSentence(lines, progress, opacity);
-    }
-    if (circleOpacity > 0 || (lines.length && readingElapsed < readingTime + fadeTime)) {
-      schedule();
-    }
+    const underline = sentenceLines(ring.element, width, height);
+    showCircle(ring);
+    if (underline) showUnderline(underline);
   }
 
-  function schedule() {
-    if (!frame && !scrollTimer && !reducedMotion.matches) {
-      frame = window.requestAnimationFrame(render);
-    }
-  }
-
-  function refreshGeometry() {
-    geometryDirty = true;
-    schedule();
-  }
-
-  function pauseDuringScroll() {
-    if (!scrollTimer) {
-      if (frame) {
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-        active = undefined;
-      }
-      ink.save();
-      ink.resetTransform();
-      ink.clearRect(0, 0, canvas.width, canvas.height);
-      ink.restore();
-    }
+  function scheduleAnnotation() {
     window.clearTimeout(scrollTimer);
-    scrollTimer = window.setTimeout(() => {
-      scrollTimer = 0;
-      refreshGeometry();
-    }, scrollSettleTime);
+    scrollTimer = window.setTimeout(showCurrentAnnotation, scrollSettleTime);
   }
 
-  window.addEventListener('scroll', pauseDuringScroll, { passive: true });
-  window.addEventListener('resize', refreshGeometry);
-  window.addEventListener('pageshow', refreshGeometry);
-  document.addEventListener('toggle', refreshGeometry, true);
-  document.fonts?.ready.then(refreshGeometry);
-  reducedMotion.addEventListener('change', refreshGeometry);
-  schedule();
+  function clearAnnotations() {
+    document.querySelectorAll('.text-annotation').forEach(overlay => overlay.remove());
+  }
+
+  function refreshLayout() {
+    clearAnnotations();
+    active = undefined;
+    scheduleAnnotation();
+  }
+
+  window.addEventListener('scroll', scheduleAnnotation, { passive: true });
+  window.addEventListener('resize', refreshLayout);
+  window.addEventListener('pageshow', scheduleAnnotation);
+  document.addEventListener('toggle', scheduleAnnotation, true);
+  document.fonts?.ready.then(refreshLayout);
+  reducedMotion.addEventListener('change', refreshLayout);
+  scheduleAnnotation();
 })();
