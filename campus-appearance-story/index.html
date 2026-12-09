@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>시선의 무게 — 질문으로 읽는 외모 평가</title><style>
+:root{--rose:#a52d59;--pink:#e8a5be;--pale:#fff4f7;--ink:#29252b;--gray:#777780}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.75;word-break:keep-all}header{position:sticky;top:0;z-index:9;background:#ffffffed;backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:13px 5vw;border-bottom:1px solid #f0e3e8}header a{color:var(--ink);text-decoration:none;font-size:13px}nav{display:flex;gap:20px}.progress{position:fixed;top:0;left:0;height:3px;background:var(--rose);z-index:20;width:0}section{padding:100px 7vw;scroll-margin-top:55px}.wrap{max-width:1050px;margin:auto}.hero{min-height:88vh;display:grid;align-items:center;background:radial-gradient(ellipse at 80% 30%,#f4d5e2 0,transparent 55%),#fff;position:relative;overflow:hidden}.hero h1{font-size:clamp(58px,10vw,135px);line-height:1.05;letter-spacing:-.09em;margin:25px 0}.hero h1 span{color:var(--rose)}.eyebrow{font-size:12px;letter-spacing:.2em;font-weight:800;color:var(--rose)}h2{font-size:clamp(32px,5vw,59px);line-height:1.25;letter-spacing:-.06em;margin:16px 0 28px}h3{font-size:24px;letter-spacing:-.04em}p{max-width:720px}.muted,small{color:#68636a}.hero p{font-size:20px}.arrow{display:inline-block;margin-top:35px;color:var(--rose);text-decoration:none;font-weight:bold}.pale{background:var(--pale)}.split{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.phone{max-width:360px;margin:auto;background:#f4d5e2;padding:25px;border-radius:35px;border:7px solid #29252b;box-shadow:0 24px 55px #a52d5920}.phone b{display:block;text-align:center;margin-bottom:25px}.bubble{background:#fff;border-radius:14px;padding:12px 16px;margin:14px 0;width:fit-content;max-width:85%;transition:opacity .7s,transform .7s}.bubble.right{background:#a52d59;color:#fff;margin-left:auto}.js .phone:not(.seen) .bubble{opacity:0;transform:translate(-12px,14px);transition-duration:.24s;transition-delay:0s}
+.js .phone:not(.seen) .bubble.right{transform:translate(12px,14px)}
+.phone.seen .bubble:nth-child(3){transition-delay:.18s}
+.phone.seen .bubble:nth-child(4){transition-delay:.36s}
+.phone.seen .bubble:nth-child(5){transition-delay:.54s}
+.panel{border:1px solid #eadde3;background:white;border-radius:24px;padding:clamp(20px,4vw,48px);margin:30px 0}.tag{display:inline-block;background:#f4d5e2;color:#812145;padding:4px 12px;border-radius:50px;font-size:12px;font-weight:bold}.insight{border-left:3px solid var(--rose);padding:8px 20px;margin:28px 0;background:#fff4f7}.bars{display:grid;gap:18px}.barline{display:grid;grid-template-columns:minmax(105px,190px) 1fr 65px;align-items:center;gap:12px;font-size:14px}.track{height:26px;border-radius:5px;background:#f5eef1;overflow:hidden}.fill{height:100%;background:var(--pink);border-radius:5px;transform-origin:left;transition:transform 1s}.fill.high{background:var(--rose)}.fill.neg{background:#777780}.js .panel:not(.seen) .fill{transform:scaleX(0)}.metric{font-size:clamp(55px,9vw,100px);font-weight:800;color:var(--rose);line-height:1.1;letter-spacing:-.07em}.notice{background:#f4f3f4;color:#514b53;padding:14px 18px;border-radius:10px;font-size:14px}.edit{margin-top:20px}.edit input{width:90px;padding:8px;border:1px solid #cfc3ca;border-radius:6px;font:inherit}.edit label{display:flex;justify-content:space-between;gap:12px;margin:8px 0}.edit input.meta{width:60%}button{font:inherit;cursor:pointer;padding:10px 18px;border:1px solid #a52d59;border-radius:9px;background:white;color:var(--rose)}button:hover,button.active{background:var(--rose);color:white}.choices{display:grid;gap:10px;max-width:650px}.answer{min-height:60px;margin-top:15px;color:var(--rose);font-weight:bold}.endhold{position:relative;padding:0}.endhold .sticky{position:sticky;top:65px;min-height:85vh;padding:90px 7vw;background:#fff}.ending{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;background:linear-gradient(to bottom,#f4d5e200,#f4d5e2 25%,#f4d5e2 100%);padding-top:30vh}.ending h2{font-size:clamp(40px,7vw,90px);color:var(--rose)}.ending p{margin:20px auto}footer{padding:35px 7vw;background:#29252b;color:#fff;font-size:13px}a{color:var(--rose)}footer a{color:#f4d5e2}.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.js .reveal.seen{opacity:1;transform:none}@media(max-width:700px){nav{gap:9px}nav a{font-size:11px}section{padding:65px 6vw}.split{grid-template-columns:1fr;gap:25px}.barline{grid-template-columns:100px 1fr 55px;gap:7px;font-size:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.js .reveal,.js .bubble{opacity:1!important;transform:none!important}}@media print{header,.progress,.edit,button{display:none}.js .reveal,.js .bubble,.js .fill{opacity:1!important;transform:none!important}section{padding:35px}.endhold .sticky{position:static;min-height:0}.ending{min-height:0;padding:50px}.panel{break-inside:avoid}}
+.crossrow{margin:22px 0}.stack{display:flex;height:44px;overflow:hidden;border-radius:8px;margin-top:10px}.stack span{display:grid;place-items:center;color:white;font-weight:700}.edit{display:none} .scrolly{padding-bottom:80px}.scrollgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:6vw;align-items:start}.steps{min-width:0}.step{min-height:87vh;display:flex;flex-direction:column;justify-content:center;opacity:.42;transition:opacity .45s}.step.current{opacity:1}.step h2{font-size:clamp(30px,4vw,48px)}.chartsticky{position:sticky;top:calc(50vh - 230px);align-self:start;min-width:0}.chartcard{height:460px;border:1px solid #eadde3;border-radius:26px;padding:30px;background:#fff;box-shadow:0 20px 65px #a52d5910}.charthead{display:flex;justify-content:space-between;align-items:center}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#eadde3;margin-left:7px}.dot.on{background:var(--rose)}#chartbody{transition:opacity .23s,transform .23s}#chartbody.out{opacity:0;transform:translateY(8px)}#chartbody h3{margin:18px 0 4px}.chartcaption{display:block;text-align:center;margin:10px}.chartrow{margin:18px 0}.chartlabel{display:flex;justify-content:space-between;font-size:14px;gap:10px}.charttrack{height:22px;background:#f5eef1;border-radius:5px;overflow:hidden;display:flex}.segment{height:100%;transition:width .5s}.legend{font-size:12px;color:#68636a;margin-top:12px}.big{font-size:76px;color:var(--rose);font-weight:800;line-height:1.2;letter-spacing:-.07em}.people{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:18px 0}.person{height:25px;border-radius:20px 20px 6px 6px;position:relative;margin-top:10px}.person:before{content:'';position:absolute;top:-10px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:inherit}@media(max-width:760px){.scrollgrid{display:flex;flex-direction:column-reverse;gap:0}.chartsticky{top:52px;width:100%;z-index:4;background:white;padding:8px 0}.chartcard{height:330px;padding:15px}.chartcaption{display:none}.step{min-height:75vh;padding:20px 0}.step h2{font-size:30px}.big{font-size:48px}.chartrow{margin:8px 0}.people{margin:8px 0}.charttrack{height:15px}#chartbody h3{font-size:19px;margin:7px 0}.legend{margin-top:5px}.steps{width:100%}}@media print{.scrollgrid{display:block}.chartsticky{position:static}.step{min-height:0;opacity:1;break-inside:avoid}.chartcard{height:auto}}.step{min-height:115vh;padding:70px 0}.step p{font-size:17px}.step .evidence{font-weight:650}.insight h3{font-size:21px;margin:8px 0}.bridge{color:var(--rose);font-weight:700;margin-top:24px}.chartcard{height:510px}.chartsticky{top:max(75px,calc(50vh - 255px))}#chartbody svg{display:block;width:100%;max-height:290px}.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:22px 0}.waffle i{aspect-ratio:1;border-radius:4px}.ringpair{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0;text-align:center}.ringpair small,.ringpair b{display:block}.pictorow{margin:35px 0}.chartrow{margin:12px 0}.charttrack{height:17px}@media(max-width:760px){.chartsticky{top:52px}.chartcard{height:300px;padding:12px}.step{min-height:95vh;padding:30px 0}.step p{font-size:15px}#chartbody svg{max-height:185px}.ringpair{margin:3px 0}.ringpair svg{max-height:115px!important}.waffle{max-width:240px;margin:8px 0;gap:4px}.pictorow{margin:10px 0}.chartrow{margin:4px 0}.chartlabel{font-size:12px}.charttrack{height:12px}.legend{font-size:10px}.people{gap:5px}.person{height:17px}}.step details{padding:.6rem 1rem;margin:1rem 0;background:#fff4f7;border:1px solid #efd5df;border-radius:10px}.step summary{cursor:pointer;color:#812147;font-weight:700}.step small a,.chartcard a{color:#812147;text-decoration:underline}.chartcard svg text{font-family:inherit}
+.step{opacity:1;min-height:90vh;padding:48px 0}.step h2{line-height:1.22;margin-bottom:.7em}.takeaway{border-left:4px solid #aa345f;padding:4px 0 4px 16px;margin:18px 0 22px;display:grid;gap:4px}.takeaway strong{font-size:clamp(29px,4vw,52px);line-height:1.14;letter-spacing:-.055em;color:#922249}.takeaway span{color:#493740;font-size:15px;line-height:1.5}.more p{margin-bottom:0}.prediction{padding:16px 0;display:grid;gap:11px}.prediction label,.predictionResult{display:flex;justify-content:space-between}.guessScale{position:relative;height:4px;margin:10px 8px;background:#e5dbe1}.guessScale i,.guessScale b{position:absolute;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;background:#666}.guessScale b{left:73%;background:#a52d59}.prediction output{font-weight:800;color:#93294f}.prediction input{width:100%;accent-color:#a52d59}.prediction button{justify-self:start;padding:8px 15px;border:0;border-radius:8px;background:#90254e;color:white;font:inherit;cursor:pointer}#predictionResult strong,#predictionResult span,#predictionResult small{display:block}#predictionResult strong{font-size:23px;color:#90254e}.legend{color:#524a50}.chartcard{height:auto;min-height:420px}.endhold #sources{position:relative;height:auto;min-height:75vh}.chartcard a{overflow-wrap:anywhere}
+@media(max-width:760px){.step{padding:30px 0;min-height:85vh}.chartcard{min-height:0;max-height:44svh;overflow:auto}.chartsticky{top:52px}.charthead{line-height:1.25}.prediction{gap:5px;padding:5px 0}.takeaway{margin:14px 0}.legend{font-size:12px}.chartcard svg{max-height:18svh}.step small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.step{min-height:76vh;padding:42px 0;opacity:1}
+.inline-chart{display:block;min-width:0}
+.chartsticky{display:none}
+.related-details>summary{cursor:pointer;color:var(--rose);font-weight:700}
+.related-item{padding-top:32px;margin-top:32px;border-top:1px solid #e9cdd8}
+.related-item h2{font-size:clamp(26px,4vw,38px)}
+.related-chart,.inline-chart{max-width:620px;padding:24px;border:1px solid #eadde3;border-radius:18px;background:white;margin:20px 0}
+.related-chart svg,.inline-chart svg{display:block;width:100%;max-height:260px}
+.findings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.findings>div{background:#fff4f7;padding:12px;border-radius:10px}
+.findings strong{display:block;font-size:clamp(24px,4vw,42px);color:var(--rose)}
+.findings strong.negative{color:#565660}
+@media(max-width:760px){
+  .scrollgrid{display:block}
+  .chartsticky{display:none}
+  .step{min-height:0;padding:30px 0}
+  .inline-chart{display:block;padding:18px 16px 24px}
+  .endhold .sticky{position:static;min-height:0;padding:60px 6vw}
+  .ending{min-height:65vh;padding-top:90px}
+}
+@media print{
+  .chartsticky{display:none}
+  .inline-chart{display:block;break-inside:avoid}
+  .step{min-height:0;padding:12px 0}
+  .inline-chart,.related-chart{print-color-adjust:exact}
+}
+
+.percentage-count{position:relative;display:inline-block;white-space:nowrap}
+.percentage-count > span,.takeaway .percentage-count{font:inherit;color:inherit;letter-spacing:inherit}
+.percentage-original{opacity:0}
+.percentage-display{position:absolute;inset:0;text-align:right;font-variant-numeric:tabular-nums!important}
+@media print{
+  .percentage-original{opacity:1}
+  .percentage-display{display:none}
+}
+
+/* The chart stays in view while the story moves through its chapters. */
+@media screen and (min-width:761px) and (min-height:650px){
+  .charts-ready .scrollgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start}
+  .charts-ready .chartsticky{display:block;position:sticky;top:max(68px,calc(50vh - 260px));align-self:start}
+  .charts-ready .chartcard{height:auto;min-height:470px;max-height:none;overflow:visible}
+  .charts-ready .step{min-height:92vh;justify-content:center}
+  .charts-ready .inline-chart{display:none}
+}
+@media screen{
+  .scrollgrid{display:block}
+}
+.findings strong span{display:block;font-size:clamp(14px,2vw,17px)}
+.ending .ending-line{font-size:clamp(21px,4vw,32px);font-weight:700;color:var(--rose)}
+@media screen and (max-width:760px), screen and (max-height:649px){
+  .scrollgrid{display:block}
+  .chartsticky{display:none}
+  .step{min-height:0;padding:42px 0}
+  .inline-chart{display:block;padding:18px 16px 24px}
+}
+
+@media screen and (prefers-reduced-motion: no-preference){
+  .endhold.ending-scroll{
+    min-height:var(--end-track);
+    overflow-anchor:none;
+  }
+  .ending-scroll #sources{
+    min-height:var(--end-content-view);
+  }
+  .ending-scroll.end-pinned .endstage{
+    position:fixed;
+    top:var(--end-pin);
+    left:0;
+    right:0;
+    z-index:5;
+    background:#fff;
+  }
+  .ending-scroll .ending{
+    position:fixed;
+    inset:0;
+    z-index:25;
+    height:var(--end-view);
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    padding:24px 7vw;
+    overflow:auto;
+    overscroll-behavior:contain;
+    background:rgba(244,213,226,var(--pink-opacity,.18));
+    backdrop-filter:blur(var(--end-blur,0px));
+    -webkit-backdrop-filter:blur(var(--end-blur,0px));
+    transform:translate3d(0,var(--end-offset,100%),0);
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .ending-scroll.end-pinned .ending{visibility:visible}
+  .ending-scroll.end-complete .ending{pointer-events:auto}
+  .ending-scroll .ending .wrap{margin:auto;opacity:var(--end-copy-opacity,0)}
+  .ending-scroll .ending h2{font-size:clamp(30px,7vw,90px)}
+}
+.bar-stack{display:flex;width:100%;height:100%}
+@media screen and (prefers-reduced-motion:no-preference){
+  [data-bar-growth]{transform-box:fill-box;transform-origin:left center}
+  [data-bar-growth="height"]{transform-origin:center bottom}
+  .chart-playing [data-bar-growth="width"]{animation:grow-bar-width 850ms cubic-bezier(.2,.7,.25,1) both}
+  .chart-playing [data-bar-growth="height"]{animation:grow-bar-height 850ms cubic-bezier(.2,.7,.25,1) both}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .chart-playing .waffle i,.chart-playing .people .person{
+    animation:chart-mark-in 520ms cubic-bezier(.2,.7,.25,1) both;
+  }
+  .chart-playing :is(.waffle i,.people .person):nth-child(4n+2){animation-delay:55ms}
+  .chart-playing :is(.waffle i,.people .person):nth-child(4n+3){animation-delay:110ms}
+  .chart-playing :is(.waffle i,.people .person):nth-child(4n){animation-delay:165ms}
+  .chart-playing .findings>div,.chart-playing .prediction,
+  .chart-playing svg:not(:has([data-bar-growth])){
+    animation:chart-content-in 650ms cubic-bezier(.2,.7,.25,1) both;
+  }
+  .chart-playing .findings>div+div{animation-delay:110ms}
+}
+@keyframes chart-mark-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes chart-content-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes grow-bar-width{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes grow-bar-height{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+.conclusion{background:var(--pale)}
+.conclusion p{max-width:65ch}
+.conclusion strong{color:var(--rose)}
+
+.comparison-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.emotion-legend{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,7fr) minmax(0,4fr);text-align:center}
+.emotion-legend>span{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;column-gap:.28em;line-height:1.45}
+.scroll-fairy{position:fixed;top:0;left:0;z-index:8;width:clamp(110px,12vw,174px);aspect-ratio:900/790;pointer-events:none;user-select:none;mix-blend-mode:multiply;visibility:hidden}
+/* Keep the canvas animation while hiding the fairy and its caption. */
+.fairy-part{position:absolute;inset:0;background:url("./fairy.png") center/100% 100% no-repeat}
+.fairy-wing-back{clip-path:polygon(23% 12%,34% 15%,39% 24%,42% 34%,40% 39%,32% 30%,28% 23%);transform-origin:40% 36%;transform:rotate(var(--wing-back))}
+.fairy-wing-front{clip-path:polygon(51% 32%,59% 27%,67% 23%,73% 21%,77.4% 21.6%,72% 27%,67% 33%,61% 37%,55% 40%,53% 44%,57% 46%,56% 50%,54% 53%,50% 52%,48% 47%);transform-origin:54% 37%;transform:rotate(var(--wing-front)) scaleX(var(--wing-width))}
+.fairy-legs{clip-path:polygon(37% 51%,47% 51%,48% 61%,46% 67%,44% 71%,41% 76%,35% 85%,33% 90%,32% 94%,34% 95%,33% 99.5%,29% 100%,27% 98%,26.5% 93%,27.5% 89%,30% 86%,34% 77%,39% 70%,35% 71%,30% 73%,27% 78%,28.5% 81%,26% 84%,23% 83%,22% 80%,22.2% 76%,24.5% 71%,27.5% 69%,29.5% 70%,35% 66%,40% 64%,39% 60%);transform-origin:43% 56%;transform:rotate(var(--legs))}
+.fairy-arm-free{clip-path:polygon(45% 36%,46% 40%,43% 42%,39% 45%,37% 45%,30% 43%,26% 44%,25% 42%,27% 41%,24.5% 37%,25% 35%,27% 36%,30% 41%,38% 42%,42% 38%);transform-origin:44% 39%;transform:rotate(var(--free-arm))}
+.fairy-body{clip-path:polygon(38% 2%,40% 0%,45% 0%,48% 2%,52% 5%,53% 8%,55% 12%,56% 19%,56% 22%,58% 24%,56% 28%,59% 32%,58% 34%,55% 29%,52% 33%,51% 36%,55% 38%,55% 42%,53% 45%,52% 48%,50% 51%,49% 56%,49% 63%,48% 65%,47% 61%,45% 59%,43% 59%,42% 56%,40% 56%,39% 54%,36% 53%,35% 55%,34% 53%,38% 49%,44% 46%,45% 43%,44% 40%,42% 40%,43% 37%,45% 35%,41% 32%,39% 31%,40% 38%,39% 38%,37.5% 32%,36% 27%,35% 24%,34% 20%,34% 15%,35% 11%,34% 9%,35% 6%)}
+.fairy-arm-wand{clip-path:polygon(52% 37%,55% 38%,56% 43%,58% 47%,61% 53%,62% 55%,66% 58%,70% 55%,70% 51%,72.5% 51%,74% 49%,75% 51%,78% 52%,77% 54%,78% 57%,75% 57%,73.5% 59%,72% 57%,70% 57%,67% 59%,64% 62.5%,63% 62%,65% 60%,59% 62%,58% 61%,62% 59%,61% 57%,58% 52%,55% 48%,53% 44%,52% 41%);transform-origin:53.5% 39.4%;transform:rotate(var(--wand-arm))}
+
+.fairy-expression{position:absolute;inset:0}
+.fairy-expression::before,.fairy-expression::after{content:"";position:absolute;top:var(--brow-top,25%);width:3.1%;height:1%;background:#775437;border-radius:70%;opacity:.75}
+.fairy-expression::before{left:39.2%;transform:rotate(var(--brow-left,-10deg))}
+.fairy-expression::after{left:49.8%;top:calc(var(--brow-top,25%) - 2%);transform:rotate(var(--brow-right,-20deg))}
+.fairy-cue{position:fixed;top:0;left:0;z-index:8;pointer-events:none;visibility:hidden;white-space:nowrap;border:1px solid #eac3d1;border-radius:18px;padding:4px 8px;background:#fff9fc;color:#792f50;font-size:12px;font-weight:700;line-height:1.5}
+
+.fairy-cue span:first-child{margin-right:5px}
+.fairy-magic{position:fixed;inset:0;z-index:8;width:100%;height:100%;pointer-events:none}
+@media(max-width:760px){.scroll-fairy{width:99px;opacity:.86}}
+@media print,(prefers-reduced-motion:reduce){.scroll-fairy,.fairy-magic,.fairy-cue{display:none}}
+</style></head><body><div class="progress"></div><header><a href="#top"><b>시선의 무게.</b></a><nav><a href="#story">이야기</a><a href="#survey">설문 결과</a><a href="#related">관련 데이터</a><a href="#sources">출처</a></nav></header><main><section class="hero" id="top"><div class="wrap"><div class="eyebrow">2026 · AI DATA STORYTELLING</div><h1>시선의<br/><span>무게.</span></h1><h2>우리는 누구의 기준으로 살아가고 있을까?</h2><p>친구의 한마디에서 시작해 감정과 자신감, 그리고 외모를 가꾸는 선택까지.<br/>여섯 가지 질문을 따라 외모 평가의 이면을 살펴봅니다.</p><a class="arrow" href="#story">이야기 시작하기 ↓</a></div></section><section class="pale" id="story"><div class="wrap split"><div class="reveal"><div class="eyebrow">PROLOGUE / 01</div><h2>그냥 한 말인데,<br/>왜 마음에 남을까?</h2><p><span data-underline>말하는 사람에게는 가벼운 농담일 수 있습니다. 하지만 듣는 사람은 웃으며 대답한 뒤에도 그 말을 떠올릴 수 있습니다.</span> 외모에 대한 사회적 기준은 어떻게 일상의 말이 되고, 그 말은 우리 자신을 바라보는 방식과 어떤 관계가 있을까요?</p><small>오른쪽 대화는 이해를 돕기 위해 구성한 가상 사례입니다.</small></div><div class="phone"><b>친구와의 대화</b><div class="bubble">너 요즘 살 좀 쪘다?</div><div class="bubble right">아… 그래?</div><div class="bubble">그냥 장난이야 ㅎㅎ</div><div class="bubble right">응, 괜찮아.</div></div></div></section><section class="scrolly" id="survey"><div class="wrap"><span class="eyebrow">SIX QUESTIONS / DATA STORY</span><h2>숫자 뒤에 숨은 이야기.</h2><p>대학생 개인 설문에서 시작해, 외모를 바라보는 사회의 기준과 개인의 선택을 살펴봅니다.</p><p class="muted">개인 설문 · 2026.11.11~11.18 응답 20건 · 문항별 응답자 수 별도 표시</p><div class="scrollgrid"><div class="steps"><article class="step" data-i="0"><span class="eyebrow">01 / EVERYDAY</span><h2>평가는 얼마나 가까운 곳에 있을까?</h2><div class="takeaway"><strong>20명 중 15명</strong><span>외모 평가를 받은 횟수를 1회 이상으로 답한 학생</span></div><p>외모에 대한 말은 면접장에서만 들리는 것이 아닙니다. 친구와의 대화나 평범한 만남에서도 쉽게 등장합니다.</p><p class="evidence">평가 횟수 문항에서 20명 중 15명은 1회 이상, 4명은 ‘잘 기억나지 않음’, 1명은 0회라고 답했습니다. 감정 문항에는 1회 이상이라고 답한 15명과 횟수를 잘 기억하지 못한 4명이 응답했습니다.</p>
+<div class="inline-chart"><h3>일상 속 평가 경험과 감정</h3><small>개인 설문 · 문항별 응답자 수 상이</small><div class="waffle" aria-hidden="true"><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#a52d59"></i><i style="background:#e8a5be"></i><i style="background:#e8a5be"></i><i style="background:#e8a5be"></i><i style="background:#e8a5be"></i><i style="background:#777780"></i></div><b>15/20명 · 1회 이상 75%</b><div class="legend">1회 이상 15명 · 잘 기억나지 않음 4명 · 0회 1명</div><div class="chartrow"><div class="chartlabel">감정 분포 (n=19)</div><div class="charttrack" style="height:36px"><div class="bar-stack" data-bar-growth="width"><span class="segment" style="width:42.10526315789473%;background:#777780"></span><span class="segment" style="width:36.84210526315789%;background:#e1dce0"></span><span class="segment" style="width:21.052631578947366%;background:#a52d59"></span></div></div><div class="legend emotion-legend">
+  <span><b>부정</b><span>42.1%</span></span>
+  <span><b>중립</b><span>36.8%</span></span>
+  <span><b>긍정</b><span>21.1%</span></span>
+</div></div></div><details class="more"><summary>결과 자세히 읽기</summary><p><b>경험은 흔하지만 감정은 하나가 아니다</b><br>감정 문항에 응답한 19명 중 부정적 감정이 8명으로 가장 많았고, 중립은 7명, 긍정은 4명이었습니다. 0회라고 답한 1명은 감정 문항에 응답하지 않았습니다.</p></details><small>개인 설문 · 평가 횟수 n=20 / 감정 n=19</small><p class="bridge">어떤 부분을 평가받았는지에 따라 어떤 감정이 나타났을까요? ↓</p></article><article class="step" data-i="1"><span class="eyebrow">02 / EMOTION</span><h2>평가받은 부위에 따라 어떤 감정이 나타났을까?</h2><div class="takeaway"><strong>6명 중 5명</strong><span>체형·몸무게를 평가받고 부정적인 감정을 느낀 학생</span></div><p>같은 외모 평가라도 어떤 부위를 평가받았는지에 따라 응답자들이 보고한 감정은 달랐습니다.</p>
+<div class="inline-chart"><h3>평가 대상별 감정</h3><small>개인 설문 · 두 평가 집단의 응답 분포</small>
+    <div class="chartrow">
+      <div class="chartlabel"><b>체형·몸무게</b><span>6명</span></div>
+      <div class="charttrack" style="height:28px" aria-hidden="true">
+        <div class="bar-stack" data-bar-growth="width"><span class="segment" style="width:83.33333333%;background:#777780"></span><span class="segment" style="width:16.66666667%;background:#e1dce0"></span></div>
+      </div>
+      <div class="legend comparison-legend"><span><b>부정</b> 5명</span><span><b>중립</b> 1명</span><span><b>긍정</b> 0명</span></div>
+    </div>
+    <div class="chartrow">
+      <div class="chartlabel"><b>얼굴</b><span>6명</span></div>
+      <div class="charttrack" style="height:28px" aria-hidden="true">
+        <div class="bar-stack" data-bar-growth="width"><span class="segment" style="width:16.66666667%;background:#777780"></span><span class="segment" style="width:16.66666667%;background:#e1dce0"></span><span class="segment" style="width:66.66666667%;background:#a52d59"></span></div>
+      </div>
+      <div class="legend comparison-legend"><span><b>부정</b> 1명</span><span><b>중립</b> 1명</span><span><b>긍정</b> 4명</span></div>
+    </div>
+</div><details class="more"><summary>결과 자세히 읽기</summary><p><b>평가 대상과 감정의 관계</b><br>체형에 대한 말은 이번 표본에서 부정적 감정과 자주 함께 나타났습니다. 그러나 얼굴 평가가 언제나 긍정적이라는 뜻은 아닙니다. 말의 내용, 관계, 상황 등의 영향은 이 집계만으로 구분할 수 없습니다.</p></details><small>개인 설문 교차 집계 · 각 집단 6명</small><p class="bridge">그 감정은 잠깐의 기분으로 끝날까요? ↓</p></article><article class="step" data-i="2"><span class="eyebrow">03 / CONFIDENCE</span><h2>한마디는 자신감에도 남을까?</h2><div class="takeaway"><strong>8명 중 6명</strong><span>부정적 감정과 자신감에 대한 부정적 영향을 함께 보고한 학생</span></div><p>외모에 대한 말이 마음에 남을 때, 그 말은 자신을 바라보는 방식과도 연결될 수 있습니다.</p><p class="evidence">부정적 감정 집단 8명 중 6명은 자신감에 부정적 영향을, 긍정적 감정 집단 4명 중 4명은 긍정적 영향을 보고했습니다.</p>
+<div class="inline-chart"><h3>감정과 자신감의 방향</h3><small>개인 설문 · 감정 집단별 응답</small><div class="pictorow"><b>부정적 감정 8명 · 부정적 영향 6명, 긍정적 영향 2명</b><div class="people" style="grid-template-columns:repeat(8,1fr)"><span class="person" style="background:#777780"></span><span class="person" style="background:#777780"></span><span class="person" style="background:#777780"></span><span class="person" style="background:#777780"></span><span class="person" style="background:#777780"></span><span class="person" style="background:#777780"></span><span class="person" style="background:#a52d59"></span><span class="person" style="background:#a52d59"></span></div></div><div class="pictorow"><b>긍정적 감정 4명 · 긍정적 영향 4명</b><div class="people" style="grid-template-columns:repeat(8,1fr)"><span class="person" style="background:#a52d59"></span><span class="person" style="background:#a52d59"></span><span class="person" style="background:#a52d59"></span><span class="person" style="background:#a52d59"></span></div></div><div class="legend">한 아이콘 = 1명 · 회색: 부정적 영향 · 분홍: 긍정적 영향</div></div><details class="more"><summary>결과 자세히 읽기</summary><p><b>감정과 자신감이 같은 방향으로</b><br>감정과 자신감 변화가 같은 방향으로 나타나는 사례가 많았습니다. 특히 <span class="percentage-count"><span class="percentage-original">100%</span><span class="percentage-display" aria-hidden="true">100%</span></span>라는 숫자는 단 4명의 응답이라는 점에서 신중히 해석해야 합니다. 이 결과는 인과관계나 장기적인 심리 효과를 입증하지 않습니다.</p></details><small>개인 설문 교차 집계 · n=8 / n=4</small><p class="bridge">지금까지는 대학생 20명의 일상 경험을 살펴봤습니다. 이제 전국 성인 1,000명에게 채용에서 외모가 얼마나 영향을 미친다고 생각하는지 물은 조사로 시선을 넓혀 봅니다. ↓</p></article><article class="step" data-i="3"><span class="eyebrow">04 / PERCEPTION</span><h2>외모는 정말 하나의 스펙일까?</h2><div class="takeaway"><strong><span class="percentage-count"><span class="percentage-original">33.2%p</span><span class="percentage-display" aria-hidden="true">33.2%p</span></span></strong><span>취업에서 외모의 영향이 있다고 생각한 비율과 유불리를 체감한 비율의 차이</span></div><p>취업을 준비할 때 우리는 능력과 경험뿐 아니라 첫인상까지 고민합니다. 그러나 외모가 중요하다고 믿는 것과 실제로 그 영향을 경험하는 것은 같은 이야기일까요?</p><p class="evidence">PMI 조사에서 취업에 외모가 영향을 준다고 생각한 비율은 <span class="percentage-count"><span class="percentage-original">80.0%</span><span class="percentage-display" aria-hidden="true">80.0%</span></span>, 실제 유리하거나 불리하게 작용했다고 느낀 비율은 <span class="percentage-count"><span class="percentage-original">46.8%</span><span class="percentage-display" aria-hidden="true">46.8%</span></span>였습니다.</p>
+<div class="inline-chart"><h3>취업에서 외모의 영향</h3><small>PMI · 1,000명 · 서로 다른 두 문항</small><svg viewBox="0 0 360 180" role="img" aria-label="영향 인식 80.0%, 유불리 체감 46.8%, 차이 33.2%p"><path d="M22 95H338" stroke="#eee5e9" stroke-width="5"/><path d="M170 95H275" stroke="#ac7891" stroke-width="5"/><circle cx="170" cy="95" r="8" fill="#777780"/><circle cx="275" cy="95" r="8" fill="#a52d59"/><g text-anchor="middle" font-size="13"><text x="170" y="130">유불리 체감</text><text x="170" y="153" font-size="19" font-weight="700">46.8%</text><text x="275" y="42">영향 인식</text><text x="275" y="66" font-size="20" fill="#922249" font-weight="700">80.0%</text><text x="22" y="116">0%</text><text x="335" y="116">100%</text></g></svg><div class="legend">두 점의 거리 = 응답률 차이 33.2%p</div></div><details class="more"><summary>결과 자세히 읽기</summary><p><b><span class="percentage-count"><span class="percentage-original">33.2%p</span><span class="percentage-display" aria-hidden="true">33.2%p</span></span> — 인식과 체감의 간극</b><br>두 응답률의 차이는 외모의 영향에 대한 믿음이 직접 경험보다 널리 퍼져 있음을 보여줍니다. 다만 실제 채용 결과나 차별의 크기를 측정한 것은 아닙니다. 사회적 통념이 개인의 부담으로 이어지는지는 추가 연구가 필요합니다.</p></details><small>PMI 2026 · 전국 만 20~59세 1,000명</small><p class="bridge">외모가 중요하다는 인식 속에서, 사람들은 어떤 이유로 외모를 관리할까요? ↓</p></article><article class="step" data-i="4"><span class="eyebrow">05 / MOTIVATION</span><h2>우리는 누구를 위해 외모를 관리할까?</h2><div class="takeaway"><strong><span class="percentage-count"><span class="percentage-original">41.2%</span><span class="percentage-display" aria-hidden="true">41.2%</span></span></strong><span>외모 관리의 가장 큰 이유로 자기만족과 자신감을 꼽은 응답자</span></div><p>외모 관리에는 타인의 시선뿐 아니라 자기표현과 만족이라는 의미도 있을 수 있습니다.</p><p class="evidence">최근 3개월간 외모 관리 경험자 중 자기만족과 자신감을 가장 큰 이유로 선택한 비율은 <span class="percentage-count"><span class="percentage-original">41.2%</span><span class="percentage-display" aria-hidden="true">41.2%</span></span>, 주변 시선과 평가는 <span class="percentage-count"><span class="percentage-original">9.3%</span><span class="percentage-display" aria-hidden="true">9.3%</span></span>였습니다.</p>
+<div class="inline-chart"><h3>외모 관리의 가장 큰 이유</h3><small>PMI · 관리 경험자 750명</small><div class="chartrow"><div class="chartlabel"><span>자기만족·자신감</span><b>41.2%</b></div><div class="charttrack"><span class="segment" data-bar-growth="width" style="width:41.2%;background:#a52d59"></span></div></div><div class="chartrow"><div class="chartlabel"><span>노화 방지</span><b>16.3%</b></div><div class="charttrack"><span class="segment" data-bar-growth="width" style="width:16.3%;background:#e8a5be"></span></div></div><div class="chartrow"><div class="chartlabel"><span>좋은 인상</span><b>14.1%</b></div><div class="charttrack"><span class="segment" data-bar-growth="width" style="width:14.099999999999998%;background:#e8a5be"></span></div></div><div class="chartrow"><div class="chartlabel"><span>직장·사회생활</span><b>11.7%</b></div><div class="charttrack"><span class="segment" data-bar-growth="width" style="width:11.7%;background:#e8a5be"></span></div></div><div class="chartrow"><div class="chartlabel"><span>주변 시선·평가</span><b>9.3%</b></div><div class="charttrack"><span class="segment" data-bar-growth="width" style="width:9.3%;background:#777780"></span></div></div><div class="legend">상위 5개 이유 · 전체 응답 중 비율 (0~100%)</div></div><details class="more"><summary>결과 자세히 읽기</summary><p><b>자기만족은 주변 시선의 약 4.4배</b><br>가장 많이 선택된 이유는 자기만족과 자신감이었습니다. 그렇다고 사회적 기대가 개인의 선택과 완전히 분리된다는 뜻은 아닙니다. 관리의 동기는 복합적일 수 있습니다.</p></details><small>PMI 2026 · 외모 관리 경험자 750명</small><p class="bridge">사진이나 영상에서 외모를 보정한 경험은 연령대별로 어떻게 다를까요? ↓</p></article><article class="step" data-i="5"><span class="eyebrow">06 / DIGITAL</span><h2>사진·영상 속 외모 보정 경험은 연령대별로 어떻게 다를까?</h2><div class="takeaway"><strong><span class="percentage-count"><span class="percentage-original">19.6%p</span><span class="percentage-display" aria-hidden="true">19.6%p</span></span></strong><span>20대와 50대의 최근 사진·영상 보정 경험률 차이</span></div><p>사진 속 모습은 선택하고 수정할 수 있습니다. 하지만 사진을 보정하는 행동과 타인에게 보여지는 모습에 대한 부담을 동일하게 볼 수 있을까요?</p><p class="evidence">최근 3개월 사진·영상 외모 보정 경험은 전체 <span class="percentage-count"><span class="percentage-original">46.7%</span><span class="percentage-display" aria-hidden="true">46.7%</span></span>, 20대 <span class="percentage-count"><span class="percentage-original">56.0%</span><span class="percentage-display" aria-hidden="true">56.0%</span></span>, 50대 <span class="percentage-count"><span class="percentage-original">36.4%</span><span class="percentage-display" aria-hidden="true">36.4%</span></span>였습니다.</p>
+<div class="inline-chart"><h3>20대와 50대의 외모 보정 경험</h3><small>PMI · 최근 3개월 · 단위 %</small>
+<svg viewBox="0 0 360 176" role="img" aria-label="20대 56.0%, 50대 36.4%, 전체 기준 46.7%">
+  <path d="M56 33V144" stroke="#eee5e9"/><text x="56" y="162" font-size="11" text-anchor="middle" fill="#655a64">0</text><path d="M123.5 33V144" stroke="#eee5e9"/><text x="123.5" y="162" font-size="11" text-anchor="middle" fill="#655a64">25</text><path d="M191 33V144" stroke="#eee5e9"/><text x="191" y="162" font-size="11" text-anchor="middle" fill="#655a64">50</text><path d="M258.5 33V144" stroke="#eee5e9"/><text x="258.5" y="162" font-size="11" text-anchor="middle" fill="#655a64">75</text><path d="M326 33V144" stroke="#eee5e9"/><text x="326" y="162" font-size="11" text-anchor="middle" fill="#655a64">100</text>
+  <text x="44" y="69" text-anchor="end" font-size="13">20대</text><rect data-bar-growth="width" x="56" y="54" width="151.20000000000002" height="22" rx="4" fill="#a52d59"/><text x="216.20000000000002" y="69" font-size="13" font-weight="700" fill="#a52d59">56.0%</text><text x="44" y="121" text-anchor="end" font-size="13">50대</text><rect data-bar-growth="width" x="56" y="106" width="98.28" height="22" rx="4" fill="#777780"/><text x="163.28" y="121" font-size="13" font-weight="700" fill="#777780">36.4%</text>
+  <path d="M182.09000000000003 30V140" stroke="#604855" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="182.09000000000003" y="20" text-anchor="middle" font-size="12" fill="#604855">전체 46.7%</text>
+</svg><div class="legend">20대와 50대의 차이 · 19.6%p</div></div><details class="more"><summary>결과 자세히 읽기</summary><p><b><span class="percentage-count"><span class="percentage-original">19.6%p</span><span class="percentage-display" aria-hidden="true">19.6%p</span></span> — 세대별 보정 경험 차이</b><br>20대와 50대의 보정 경험률에는 차이가 있었습니다. 이는 디지털 환경에서 외모를 표현하는 방식이 연령별로 다를 수 있음을 보여줍니다. 보정 경험만으로 외모 불만족이나 심리적 압박을 판단할 수는 없습니다.</p></details><small>PMI 2026 · 전체 n=1,000 · 연령별 분모는 원자료 확인 필요</small><p class="bridge">이제 처음의 대화로 돌아가, 우리가 외모에 대해 어떤 말을 건네는지 생각해 봅니다. ↓</p></article></div><aside class="chartsticky"><div class="chartcard"><div class="charthead"><span class="eyebrow" id="chartnum">01 / 06</span><span id="dots"></span></div><div aria-live="polite" id="chartbody"></div></div><small class="chartcaption">스크롤에 따라 그래프가 바뀝니다.</small></aside></div></div></section><section id="related" class="pale"><div class="wrap"><h2>관련 데이터 더 보기</h2><details class="related-details"><summary>성형수술 인식과 경험, 외모 차별과 건강 연구</summary><article class="related-item" data-related="6"><h2>취업이나 결혼을 위해 성형을 할 수도 있다고 생각할까?</h2><div class="takeaway"><strong>직접 예상해 보세요</strong><span>그래프에서 예상 비율을 고른 뒤 조사 결과를 열어 보세요.</span></div><p>면접을 앞둔 친구가 외모 때문에 고민을 털어놓는다고 상상해 보세요. 이 선택을 가능하다고 보는 사람은 얼마나 될까요?</p><div class="insight"><h3>선택을 받아들이는 태도와 본인의 수술 의향은 서로 다른 질문입니다.</h3></div><small>출처 · <a href="https://www.gallup.co.kr/dir/GallupReport/GallupReport%2820200409%29_%EC%99%B8%EB%AA%A8%EC%99%80%EC%84%B1%ED%98%95%EC%88%98%EC%88%A0.pdf" target="_blank" rel="noopener noreferrer">한국갤럽 · 외모와 성형수술에 관한 인식 (2020)</a></small><div class="related-chart"><h3>‘성형을 할 수도 있다’고 답한 청년은?</h3><small>한국갤럽 2020 · 만 19~29세 257명</small><noscript><style>.prediction{display:none}</style><p>만 19~29세 73% · 전체 67%</p></noscript><div class="prediction"><label for="estimate">나의 예상 <output id="guessNumber">50%</output></label><input id="estimate" type="range" min="0" max="100" value="50" /><button id="showAnswer" type="button">예상과 결과 비교하기</button><div id="predictionResult" aria-live="polite"></div></div><div class="legend">출처 · <a href="https://www.gallup.co.kr/dir/GallupReport/GallupReport%2820200409%29_%EC%99%B8%EB%AA%A8%EC%99%80%EC%84%B1%ED%98%95%EC%88%98%EC%88%A0.pdf" target="_blank" rel="noopener noreferrer">한국갤럽 · 외모와 성형수술에 관한 인식 (2020)</a></div></div></article><article class="related-item" data-related="7"><h2>실제로 성형수술을 받은 청년은 얼마나 될까?</h2><div class="takeaway"><strong><span class="percentage-count"><span class="percentage-original">9.5%</span><span class="percentage-display" aria-hidden="true">9.5%</span></span></strong><span>만 20~24세 중 성형수술 경험이 있다고 답한 비율</span></div><p>한국청소년정책연구원의 2020년 조사에서 성형수술 경험률은 만 18~34세 전체 <span class="percentage-count"><span class="percentage-original">11.7%</span><span class="percentage-display" aria-hidden="true">11.7%</span></span>, 만 20~24세 <span class="percentage-count"><span class="percentage-original">9.5%</span><span class="percentage-display" aria-hidden="true">9.5%</span></span>였습니다.</p><div class="insight"><h3>전체 경험률 <span class="percentage-count"><span class="percentage-original">11.7%</span><span class="percentage-display" aria-hidden="true">11.7%</span></span>에 가장 가까운 집단은 만 25~29세(<span class="percentage-count"><span class="percentage-original">12.3%</span><span class="percentage-display" aria-hidden="true">12.3%</span></span>)로, 차이는 <span class="percentage-count"><span class="percentage-original">0.6%p</span><span class="percentage-display" aria-hidden="true">0.6%p</span></span>였습니다. 한 시점의 연령대 비교이며, 앞선 한국갤럽 조사와는 표본과 질문이 다릅니다.</h3></div><small>출처 · <a href="https://www.nypi.re.kr/repository/bitstream/2022.oak/2969/2/06.pdf#page=357" target="_blank" rel="noopener noreferrer">한국청소년정책연구원 · 2020년 청년 사회·경제실태조사, 325쪽</a></small><div class="related-chart"><h3>어느 연령대가 전체 경험률에 가장 가까울까?</h3><small>성형수술 경험률 · 점선은 만 18~34세 전체 11.7%</small><svg viewBox="0 0 360 197" role="img" aria-label="만 18~19세 5.9%, 20~24세 9.5%, 25~29세 12.3%, 30~34세 15.1%"><path d="M15 155H347" stroke="#766971"/><path d="M15 79H347" stroke="#826779" stroke-dasharray="5 4"/><rect data-bar-growth="height" x="26" y="116.65" width="47" height="38.349999999999994" rx="4" fill="#e8a5be"/><text x="49" y="108.65" text-anchor="middle" font-size="14" font-weight="700">5.9%</text><text x="49" y="178" text-anchor="middle" font-size="12">18~19세</text><rect data-bar-growth="height" x="109" y="93.25" width="47" height="61.75" rx="4" fill="#e8a5be"/><text x="132" y="85.25" text-anchor="middle" font-size="14" font-weight="700">9.5%</text><text x="132" y="178" text-anchor="middle" font-size="12">20~24세</text><rect data-bar-growth="height" x="192" y="75.05" width="47" height="79.95" rx="4" fill="#a52d59"/><text x="215" y="67.05" text-anchor="middle" font-size="14" font-weight="700">12.3%</text><text x="215" y="178" text-anchor="middle" font-size="12">25~29세</text><rect data-bar-growth="height" x="275" y="56.85000000000001" width="47" height="98.14999999999999" rx="4" fill="#e8a5be"/><text x="298" y="48.85000000000001" text-anchor="middle" font-size="14" font-weight="700">15.1%</text><text x="298" y="178" text-anchor="middle" font-size="12">30~34세</text></svg><div class="legend">출처 · <a href="https://www.nypi.re.kr/repository/bitstream/2022.oak/2969/2/06.pdf#page=357" target="_blank" rel="noopener noreferrer">한국청소년정책연구원 · 2020년 청년 사회·경제실태조사, 325쪽</a></div></div></article><article class="related-item" data-related="8"><h2>외모 차별은 건강을 바라보는 방식과도 관련이 있을까?</h2><div class="takeaway"><strong>3.70</strong><span>두 시점 모두 차별을 보고한 집단의 낮은 주관적 건강 평가 오즈비</span></div><p>한국교육고용패널 참여자 2,973명의 만 19세와 24세 응답을 분석했습니다. 두 시점 모두 외모 차별을 보고한 집단의 낮은 주관적 건강 평가에 대한 보정 오즈비는 두 시점 모두 보고하지 않은 집단 대비 3.70(95% 신뢰구간 2.19~6.27)이었습니다.</p><div class="insight"><h3>연구에서 관찰한 것은 외모 차별 경험과 자기평가 건강의 연관성입니다. 인과관계와 개인의 질병 위험은 이 수치로 판단할 수 없습니다.</h3></div><small>출처 · <a href="https://link.springer.com/article/10.1186/s12939-017-0678-8" target="_blank" rel="noopener noreferrer">Lee 외 (2017) · Lookism hurts, 표 3</a></small><div class="related-chart"><h3>외모 차별 보고와 낮은 주관적 건강 평가</h3><small>보정 오즈비와 95% 신뢰구간 · 기준선 1은 두 집단의 오즈가 같음을 뜻합니다</small><svg viewBox="0 0 360 160" role="img" aria-label="두 시점 모두 3.70, 신뢰구간 2.19–6.27. 24세만 3.10, 1.99–4.83. 19세만 1.21, 0.72–2.02."><path d="M126 12V124" stroke="#777780" stroke-dasharray="4 4"/><text x="4" y="34" font-size="12">두 시점 모두</text><path d="M164.07999999999998 30H294.64" stroke="#a52d59" stroke-width="3"/><circle cx="212.4" cy="30" r="5" fill="#a52d59"/><text x="355" y="34" text-anchor="end" font-size="12">3.70</text><text x="4" y="69" font-size="12">24세만</text><path d="M157.68 65H248.56" stroke="#a52d59" stroke-width="3"/><circle cx="193.2" cy="65" r="5" fill="#a52d59"/><text x="355" y="69" text-anchor="end" font-size="12">3.10</text><text x="4" y="104" font-size="12">19세만</text><path d="M117.03999999999999 100H158.64" stroke="#777780" stroke-width="3"/><circle cx="132.72" cy="100" r="5" fill="#777780"/><text x="355" y="104" text-anchor="end" font-size="12">1.21</text><text x="94" y="142" text-anchor="middle" font-size="10">0</text><text x="126" y="142" text-anchor="middle" font-size="10">1</text><text x="158" y="142" text-anchor="middle" font-size="10">2</text><text x="190" y="142" text-anchor="middle" font-size="10">3</text><text x="222" y="142" text-anchor="middle" font-size="10">4</text><text x="254" y="142" text-anchor="middle" font-size="10">5</text><text x="286" y="142" text-anchor="middle" font-size="10">6</text><text x="318" y="142" text-anchor="middle" font-size="10">7</text></svg><div class="legend">기준 집단 · 두 시점 모두 차별을 보고하지 않은 응답자<br><a href="https://link.springer.com/article/10.1186/s12939-017-0678-8" target="_blank" rel="noopener noreferrer">Lee 외 (2017) · Lookism hurts, 표 3</a></div></div></article></details></div></section><section class="conclusion" aria-labelledby="conclusion-title">
+  <div class="wrap">
+    <div class="eyebrow">결론</div>
+    <h2 id="conclusion-title">외모에 대한 한마디는 어떻게 남을까?</h2>
+    <p>대학생 응답자 20명 중 15명은 외모 평가를 한 번 이상 받았다고 답했습니다. 외모 평가에 부정적인 감정을 느낀 8명 중 6명은 자신감에도 부정적인 영향이 있었다고 답했습니다.</p>
+    <p>전국 성인 대상 PMI 조사에서는 채용에 외모가 영향을 미친다고 생각한 비율이 실제로 유불리를 체감한 비율보다 33.2%p 높았습니다.</p>
+    <p><strong>친구에게 외모에 대해 한마디 건네기 전, 상대방에게 그 말이 어떻게 들릴지 생각해 보면 어떨까요?</strong></p>
+  </div>
+</section>
+<section><div class="wrap reveal"><div class="eyebrow">CHAPTER 03 / INTERACTION</div><h2>당신이라면 어떻게 생각하나요?</h2><p>친구에게 “살 좀 쪘네?”라고 말하는 것은 외모 평가일까요?</p><div class="choices"><button type="button" aria-pressed="false" data-answer="몸의 변화를 언급하는 말은 상대에게 자신의 외모가 평가받고 있다는 느낌을 줄 수 있어요.">네, 외모 평가라고 생각합니다.</button><button type="button" aria-pressed="false" data-answer="가벼운 인사로 건넨 말도 다르게 들릴 수 있어요. 안부가 궁금하다면 ‘요즘 어떻게 지내?’라고 물어볼 수 있어요.">아니요, 단순한 일상 대화입니다.</button><button type="button" aria-pressed="false" data-answer="같은 말도 관계와 상황에 따라 다르게 들릴 수 있어요. 상대의 반응을 살피고 불편해하면 그 이야기를 멈출 수 있어요.">상황에 따라 다르다고 생각합니다.</button></div><div aria-live="polite" class="answer"></div><small>개인 성찰을 위한 인터랙션이며 연구 설문 결과에는 포함하지 않습니다.</small></div></section><div class="endhold"><div class="endstage"><section class="sticky" id="sources"><div class="wrap"><div class="eyebrow">METHODOLOGY / SOURCES</div><h2>데이터를 읽는 방법.</h2><p>개인 설문은 2026년 11월 11~18일에 기록된 대학생 응답 20건을 사용했습니다. 응답 건수, 문항별 분포, 평가 대상과 감정 및 자신감의 교차 집계를 설문 원응답과 대조했습니다. 감정 척도의 양 끝 두 항목씩을 부정·긍정으로 묶고 가운데 항목을 중립으로 집계했습니다. 소규모 표본으로 전체 대학생을 대표하지 않으며, 인과관계를 단정하지 않습니다. PMI 조사는 전국 만 20~59세 남녀 1,000명 대상이며, 외모 관리 이유 문항은 관리 경험자 750명 기준입니다. 두 조사는 대상과 문항이 달라 직접 비교하지 않습니다.</p><p id="metadata">평가 횟수 문항은 20명, 감정 문항은 19명이 응답했습니다. 감정 응답 19건에는 평가 횟수를 ‘잘 기억나지 않음’으로 선택한 4명이 포함됩니다.</p><p><a href="https://campus-appearance-survey.seasonalpeanut.chatgpt.site/admin" rel="noopener" target="_blank">개인 설문 관리자 페이지 (인증 필요)</a><br/><a href="https://pmirnc.com/bbs/board.php?bo_table=blog&amp;wr_id=72" rel="noopener" target="_blank">PMI · 2026 외모 인식 조사 (2026.11.11 공개)</a><br/><a href="https://www.welfarenews.net/news/articleView.html?idxno=212835" rel="noopener" target="_blank">웰페어뉴스 · 외모 인식 조사 보도</a></p><p>추가 데이터 출처<br><a href="https://www.gallup.co.kr/dir/GallupReport/GallupReport%2820200409%29_%EC%99%B8%EB%AA%A8%EC%99%80%EC%84%B1%ED%98%95%EC%88%98%EC%88%A0.pdf" target="_blank" rel="noopener noreferrer">한국갤럽 · 외모와 성형수술에 관한 인식 (2020)</a><br><a href="https://www.nypi.re.kr/repository/bitstream/2022.oak/2969/2/06.pdf#page=357" target="_blank" rel="noopener noreferrer">한국청소년정책연구원 · 2020년 청년 사회·경제실태조사, 325쪽</a><br><a href="https://link.springer.com/article/10.1186/s12939-017-0678-8" target="_blank" rel="noopener noreferrer">Lee 외 (2017) · Lookism hurts, 표 3</a></p><p>스토리텔링 참고 · <a href="https://pudding.cool/2025/05/aapi-casting/" target="_blank" rel="noopener noreferrer">The Pudding · Asian Misrepresentation (2025)</a> · 일상의 장면에서 출발해 질문을 만들고 데이터로 이어가는 구성.</p><p class="muted">AI 활용: 스토리 구조, 웹 디자인, 시각화 코드 작성 지원. 데이터 검증 및 최종 해석은 작성자가 확인</p></div></section></div><section class="ending"><div class="wrap"><div class="eyebrow">EPILOGUE</div><h2>외모에 대한 한마디,<br/>어떻게 건넬까요?</h2><p>같은 외모 평가를 두고도 조사에 참여한 학생들의 감정은 다양했습니다.<br/>첫 장면의 대화로 돌아간다면, 이렇게 안부를 물어볼 수 있습니다.</p><p class="ending-line">“요즘 어떻게 지내?”</p><a href="#top">처음으로 ↑</a></div></section></div></main><footer>시선의 무게. · 대학생 외모 평가 데이터 스토리 · 2026</footer><script>const $=s=>document.querySelector(s);const steps=[...document.querySelectorAll('.step')];
+
+const prediction={value:50,revealed:false};
+function updatePrediction(){
+ const result=document.querySelector('#predictionResult');
+ if(!result || !prediction.revealed)return;
+ const diff=Math.abs(prediction.value-73);
+ result.innerHTML='<div class="guessScale" aria-hidden="true"><i style="left:'+prediction.value+'%"></i><b></b></div><strong>조사 결과 73%</strong><span>'+ (diff?'예상과 '+diff+'%p 차이':'조사 결과와 일치합니다.')+'</span><small>전체 응답자 1,500명 중에서는 67%였습니다.</small>';
+}
+document.addEventListener('input',e=>{if(e.target.id==='estimate'){prediction.value=Number(e.target.value);document.querySelector('#guessNumber').textContent=prediction.value+'%';updatePrediction();}});
+document.addEventListener('click',e=>{if(e.target.id==='showAnswer'){prediction.revealed=true;updatePrediction();}});
+const chartObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(({target, isIntersecting, intersectionRatio}) => {
+        target.classList.toggle('chart-playing', isIntersecting && intersectionRatio >= 0.15);
+    });
+}, {threshold:0.15}) : null;
+
+function watchChart(chart) {
+    chartObserver?.observe(chart);
+}
+
+steps.forEach(step => watchChart(step.querySelector('.inline-chart')));
+document.querySelectorAll('.related-chart').forEach(watchChart);
+let active = -1;
+function change(index) {
+    if (index === active) return;
+    active = index;
+    steps.forEach((step, chapter) => step.classList.toggle('current', index === chapter));
+
+    const body = $('#chartbody');
+    chartObserver?.unobserve(body);
+    body.classList.remove('chart-playing');
+    body.innerHTML = steps[index].querySelector('.inline-chart').innerHTML;
+    watchChart(body);
+    $('#chartnum').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(steps.length).padStart(2, '0');
+    $('#dots').innerHTML = steps.map((_, chapter) => `<span class="dot ${chapter === index ? 'on' : ''}"></span>`).join('');
+}
+const chapterTitles = steps.map(step => step.querySelector('h2'));
+const desktopLayout = matchMedia('screen and (min-width:761px) and (min-height:650px)');
+function update(){
+    updateProgress();
+    if (!desktopLayout.matches) return;
+    const guide = innerHeight * .68;
+    let activeChapter = 0;
+    chapterTitles.forEach((title,index)=>{
+        if(title.getBoundingClientRect().top <= guide) activeChapter = index;
+    });
+    change(activeChapter);
+}
+function updateProgress(){$('.progress').style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%'}change(0);document.body.classList.add('charts-ready');update();addEventListener('scroll',update,{passive:true});addEventListener('resize',update);if ('IntersectionObserver' in window) {document.body.classList.add('js');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen')}),{threshold:.08});document.querySelectorAll('.reveal').forEach(element => io.observe(element));
+
+    const conversation = $('#story .phone');
+    const chatObserver = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting, intersectionRatio } of entries) {
+            target.classList.toggle('seen', isIntersecting && intersectionRatio >= 0.12);
+        }
+    }, { rootMargin: '-55px 0px -8% 0px', threshold: 0.12 });
+    chatObserver.observe(conversation);
+}
+const choiceButtons = document.querySelectorAll('.choices button');
+choiceButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        choiceButtons.forEach(choice => {
+            const selected = choice === button;
+            choice.classList.toggle('active', selected);
+            choice.setAttribute('aria-pressed', String(selected));
+        });
+        $('.answer').textContent = button.dataset.answer;
+    });
+});update();</script>
+<script>
+(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            observer.unobserve(target);
+            if (motion.matches) return;
+
+            const finalText = target.textContent;
+            const suffix = finalText.endsWith('%p') ? '%p' : '%';
+            const number = finalText.slice(0, -suffix.length);
+            const decimals = number.split('.')[1]?.length ?? 0;
+            const finalValue = Number(number);
+            const startedAt = performance.now();
+            target.textContent = (0).toFixed(decimals) + suffix;
+
+            function animate(now) {
+                const progress = Math.min(1, (now - startedAt) / 1000);
+                if (progress === 1 || motion.matches) {
+                    target.textContent = finalText;
+                    return;
+                }
+
+                const easedProgress = 1 - (1 - progress) ** 3;
+                target.textContent = (finalValue * easedProgress).toFixed(decimals) + suffix;
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        });
+    }, { threshold: 0.65 });
+
+    document.querySelectorAll('.percentage-display').forEach(number => observer.observe(number));
+})();
+</script>
+
+<script>
+(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const storyEnd = document.querySelector('.endhold');
+    const stage = storyEnd.querySelector('.endstage');
+    const ending = storyEnd.querySelector('.ending');
+    const header = document.querySelector('header');
+    const clamp = value => Math.max(0, Math.min(1, value));
+    let pinTop = 0;
+    let scrollDistance = 1;
+    let pendingFrame = 0;
+
+    function paint() {
+        pendingFrame = 0;
+        if (motion.matches) return;
+        const scrolled = pinTop - storyEnd.getBoundingClientRect().top;
+        const progress = clamp(scrolled / scrollDistance);
+        const complete = progress >= 1;
+        storyEnd.classList.toggle('end-pinned', scrolled >= 0);
+        storyEnd.classList.toggle('end-complete', complete);
+        const cover = 1 - (1 - progress) ** 2;
+        const tint = progress * progress * (3 - 2 * progress);
+        storyEnd.style.setProperty('--end-offset', (1 - cover) * 100 + '%');
+        storyEnd.style.setProperty('--pink-opacity', .10 + .90 * tint);
+        storyEnd.style.setProperty('--end-blur', 5 * tint + 'px');
+        storyEnd.style.setProperty('--end-copy-opacity', clamp((progress - .38) / .62));
+        ending.inert = !complete;
+        stage.inert = complete;
+    }
+
+    function measure() {
+        storyEnd.classList.toggle('ending-scroll', !motion.matches);
+        if (motion.matches) {
+            storyEnd.classList.remove('end-pinned', 'end-complete');
+            ending.inert = false;
+            stage.inert = false;
+            return;
+        }
+        const headerHeight = header.offsetHeight;
+        const viewportHeight = document.documentElement.clientHeight;
+        const contentView = Math.max(1, viewportHeight - headerHeight);
+        storyEnd.style.setProperty('--end-view', viewportHeight + 'px');
+        storyEnd.style.setProperty('--end-content-view', contentView + 'px');
+
+        const contentHeight = stage.offsetHeight;
+        pinTop = headerHeight - Math.max(0, contentHeight - contentView);
+        scrollDistance = Math.max(1, viewportHeight);
+        const finalHold = Math.ceil(viewportHeight * .65);
+        storyEnd.style.setProperty('--end-pin', pinTop + 'px');
+        storyEnd.style.setProperty('--end-track', (contentHeight + scrollDistance + finalHold) + 'px');
+        paint();
+    }
+
+    addEventListener('scroll', () => {
+        if (!motion.matches && !pendingFrame) pendingFrame = requestAnimationFrame(paint);
+    }, { passive:true });
+    addEventListener('resize', measure);
+    if (motion.addEventListener) motion.addEventListener('change', measure);
+    else if (motion.addListener) motion.addListener(measure);
+    if ('ResizeObserver' in window) {
+        const resize = new ResizeObserver(measure);
+        resize.observe(stage);
+        resize.observe(header);
+    }
+    measure();
+})();
+</script>
+<canvas class="fairy-magic" aria-hidden="true"></canvas>
+<div class="scroll-fairy" aria-hidden="true">
+  <span class="fairy-part fairy-wing-back"></span>
+  <span class="fairy-part fairy-wing-front"></span>
+  <span class="fairy-part fairy-legs"></span>
+  <span class="fairy-part fairy-arm-free"></span>
+  <span class="fairy-part fairy-body"></span>
+  <span class="fairy-part fairy-arm-wand"></span>
+  <span class="fairy-expression"></span>
+</div>
+<div class="fairy-cue" aria-hidden="true"><span></span><span></span></div>
+<script src="./fairy-flight.js?v=2" defer></script>
+</body></html>
